@@ -40,9 +40,11 @@ Set `pdf` according to whether `note.pdf` is present alongside the Markdown on t
 
 ## Download the PDF
 
-1. Open the live Note if it is not already open and select **PDF Version**. If live access is unavailable, use an original SAP PDF the user already supplied, or jump to step 3 to give the SAP link. If you can save the original PDF directly, use `note.pdf` in the numbered local folder.
-2. If only the user can operate the PDF viewer, leave it open and ask them to click Download or Save As. When local file access is available, use the file from this download or the path the user supplies. Verify that it is the requested Note before moving it to the numbered folder. If the browser downloaded it to a staging location, move it when that file and the local destination are both accessible.
-3. Verify `note.pdf` at the destination and update only the `pdf` field of any existing `note.md`. If the current download fails and an older PDF is present, preserve it and say that the new PDF was not saved. If you could not obtain or save the PDF locally, provide the official Note link or the actual SAP PDF if available as a downloadable artifact. Give the exact destination for the user to save it. Report the result of this download separately from the Markdown cache status.
+Limit PDF automation to the browser integration's web-page or download tools and local file tools. The user handles the browser's native PDF viewer, print preview, and Save As dialogs.
+
+1. Open the live Note if needed and select **PDF Version** using the browser integration. If the site offers a PDF file through a download link or browser download event, save it as `~/SAP_Notes/<number>/note.pdf` or move the downloaded file there when both locations are accessible. If live access is unavailable, use an original SAP PDF the user supplied or give the official Note link.
+2. When **PDF Version** opens SAP's print page, leave the tab open and ask the user to select **Print → Save as PDF**. When it opens a PDF viewer without a browser download tool, ask the user to select **Download**. Give the exact `note.pdf` path and wait for the user to finish. If they saved elsewhere, use the path they provide or the identifiable file from this download. Verify that it is the requested Note before moving it to the numbered folder.
+3. Verify `note.pdf` at the destination and update only the `pdf` field of any existing `note.md`. Preserve the cache's `fetched` date and contents. If the new file cannot be verified, preserve any older PDF and report the current download outcome. When the download is available only as an artifact, provide it and the exact local Save As destination.
 
 ## Search by problem
 
