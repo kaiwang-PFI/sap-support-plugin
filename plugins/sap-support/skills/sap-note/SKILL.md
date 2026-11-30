@@ -28,8 +28,15 @@ Navigate to `https://me.sap.com/notes/<number>`, pass the login gate, wait for r
 
 Page layout (SAP for Me, verified 2026-11): a header line like `SAP Knowledge Base Article, Version: 146, Released On: 13.11.2026`, then Component / Priority / Category / Release Status, then tabs **Description**, **Products**, **References**, **Attributes**, **Available Languages**. Dates are `DD.MM.YYYY`.
 
-1. `get_page_text` returns the header plus the Description tab. Long notes get cut at 50,000 characters ("output truncated"); read the rest with `javascript_tool`: `document.body.innerText.slice(45000, 95000)` (and further slices until it ends).
-2. Click the **Products** tab for validity and the **References** tab for related notes, reading each after it renders.
+Read the page with `javascript_tool`, which returns the whole note — header, Description, and the Products, References, Attributes and Available Languages sections — with no tab clicks. Return it as an array of 900-character chunks; a single long string comes back `[TRUNCATED]` after ~1,000 characters:
+
+```js
+const t = document.body.innerText; const i = t.indexOf('<number> - ');
+const s = t.slice(i, i + 20000); const out = [];
+for (let k = 0; k < s.length; k += 900) out.push(s.slice(k, k + 900)); out
+```
+
+The last chunk ends with `Was this KBA helpful? Yes No` (KBA) or the Available Languages list (Note). If the text continues past 20,000 characters, run it again from `i + 20000`, and so on until it ends. `i === -1` means the content has not rendered yet: wait and retry once. `get_page_text` is unreliable here — it returns "No text content found" on some notes. Screenshots and images inside the note are not captured; say so in the saved file when the note relies on them.
 
 Capture every field present:
 

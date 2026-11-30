@@ -7,7 +7,7 @@ Shared by `sap-note` and `sap-software`. Run these steps before touching any SAP
 The browser is **Claude in Chrome** — the user's own Chrome, which holds their S-user session.
 
 1. Load the Chrome tools in one ToolSearch call:
-   `select:mcp__claude-in-chrome__tabs_context_mcp,mcp__claude-in-chrome__tabs_create_mcp,mcp__claude-in-chrome__tabs_close_mcp,mcp__claude-in-chrome__navigate,mcp__claude-in-chrome__computer,mcp__claude-in-chrome__get_page_text,mcp__claude-in-chrome__find,mcp__claude-in-chrome__read_page,mcp__claude-in-chrome__browser_batch`
+   `select:mcp__claude-in-chrome__tabs_context_mcp,mcp__claude-in-chrome__tabs_create_mcp,mcp__claude-in-chrome__tabs_close_mcp,mcp__claude-in-chrome__navigate,mcp__claude-in-chrome__computer,mcp__claude-in-chrome__get_page_text,mcp__claude-in-chrome__javascript_tool,mcp__claude-in-chrome__find,mcp__claude-in-chrome__read_page,mcp__claude-in-chrome__browser_batch`
 2. If the tools are missing, or `tabs_context_mcp` reports no connected browser, **stop** and tell the user (in 繁體中文):
    - 安裝 Chrome extension「Claude in Chrome」並用同一個 Claude 帳號登入
    - 裝好後回覆「好了」
@@ -29,7 +29,7 @@ Cookie banners: choose the option that rejects non-essential cookies.
 
 ## 3. Page readiness
 
-SAP for Me is a single-page app and renders after the URL settles. After each navigation, wait ~3 s and confirm the expected content is present (`find` or `get_page_text`) before reading. If it is still a spinner, wait once more; after two empty waits, take a screenshot and report what is on screen.
+SAP for Me is a single-page app and renders after the URL settles. After each navigation, wait ~3 s and confirm the expected content is present (`find`, or `javascript_tool` checking `document.body.innerText`) before reading. If it is still a spinner, wait once more; after two empty waits, take a screenshot and report what is on screen.
 
 ## 4. Cleanup
 
