@@ -17,7 +17,7 @@ Reply to the user in 繁體中文 (台灣用語), keeping SAP terms, transaction
 
 Normalise the number (digits only, leading zeros dropped). Look for `~/SAP_Notes/<number>/note.md`.
 
-- Present, `fetched` in its front matter is within 30 days, and the user did not say 重抓 / refresh → reuse the Markdown. If the user requested a PDF download / save, open the note using step 2, then go directly to step 5. Otherwise go to step 6 without opening the note.
+- Present, `fetched` in its front matter is within 30 days, and the user did not say 重抓 / refresh → reuse the Markdown. If the user explicitly asked for the PDF, open the note using step 2, then go directly to step 5. Otherwise go to step 6 without opening the note.
 - Otherwise continue.
 
 ### 2. Open
@@ -90,7 +90,7 @@ pdf: <note.pdf if already present | not saved>
 
 ### 5. PDF
 
-Run this step when the user asked to download / save / 存 / 抓 the note, including when the Markdown came from cache. Otherwise offer a PDF in one line and continue to step 6. The **PDF Version** button opens the PDF in a new tab (`userapps.support.sap.com/.../notes/print/...`, tab title like `2000000_E_20261130`) inside Chrome's PDF viewer, which the extension cannot operate. The user completes the download in Chrome.
+PDF is off by default. Run this step only when the user's request names the PDF (e.g. 「下載 PDF」「要 PDF」「note.pdf」), including when the Markdown came from cache. 下載 / 存 / 抓 a note without the word PDF means the Markdown only. Otherwise end the answer with one line offering the PDF and continue to step 6. The **PDF Version** button opens the PDF in a new tab (`userapps.support.sap.com/.../notes/print/...`, tab title like `2000000_E_20261130`) inside Chrome's PDF viewer, which the extension cannot operate. The user completes the download in Chrome.
 
 1. Click **PDF Version** (`find "PDF Version"`) and confirm the new tab appeared with `tabs_context_mcp`.
 2. Tell the user: 「PDF 已在 Chrome 新分頁打開，請按右上角的下載鍵，存好回覆『好了』。」
@@ -126,7 +126,7 @@ Each entry reads `<number> - <title> <DD.MM.YYYY> · <snippet> … <type badge> 
 
 ### 3. Read the top 3
 
-Run **Read** steps 1–4 on the three most relevant results (each gets its own `~/SAP_Notes/<number>/note.md`). Run **PDF** step 5 for any result the user asked to download. Judge each against the user's problem: does it match the symptom, the release, the component?
+Run **Read** steps 1–4 on the three most relevant results (each gets its own `~/SAP_Notes/<number>/note.md`). Run **PDF** step 5 only for results whose PDF the user explicitly asked for. Judge each against the user's problem: does it match the symptom, the release, the component?
 
 ### 4. Answer
 

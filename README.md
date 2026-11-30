@@ -4,7 +4,7 @@
 
 | Skill | 做什麼 |
 |---|---|
-| `sap-note` | 給 Note 或 KBA 號碼即可查詢、摘要或存檔。也可以描述問題，讓 skill 搜尋並閱讀最相關的 3 筆。指定下載時會取得 SAP PDF，包括已有 Markdown 快取的情況。 |
+| `sap-note` | 給 Note 或 KBA 號碼即可查詢、摘要或存檔。也可以描述問題，讓 skill 搜尋並閱讀最相關的 3 筆。預設只存 Markdown，明確說要 PDF（例如「下載 PDF」）才會取得 SAP PDF，包括已有 Markdown 快取的情況。 |
 | `sap-software` | 找 support package / kernel / SPAM/SAINT 等 → 列候選讓你確認 → 加進 Download Basket（不直接下載）；也能確認後從 basket 刪除 |
 
 ## Claude Code（Windows／macOS）
@@ -35,7 +35,7 @@
 ## 使用範例
 
 - 「幫我看 SAP Note 2000000」
-- 「下載 note 3089413」
+- 「下載 note 3089413 的 PDF」
 - 「SM21 出現 xxx 錯誤，SAP 有沒有相關 note？」
 - 「幫我把 S/4HANA 2023 FPS02 的 SPAM 加到 download basket」
 
@@ -43,7 +43,7 @@
 
 各平台統一使用 `~/SAP_Notes/<號碼>/note.md` 和 `~/SAP_Notes/<號碼>/note.pdf`。Windows 的根目錄為 `%USERPROFILE%\SAP_Notes`。可存取本機的工作階段會驗證檔案已寫入此處。若平台沒有本機檔案權限，請把產出的 `note.md` 或 SAP PDF 另存到同一個編號資料夾。
 
-30 天內的 Markdown 快取可以共用。「重抓」會更新 Markdown。「下載 PDF」即使有快取也會開啟 SAP 的 PDF 下載流程，瀏覽器需要手動操作時會請你按下載。`sap-software` 只管理 Download Basket，安裝媒體由 SAP Download Manager 下載。
+30 天內的 Markdown 快取可以共用。「重抓」會更新 Markdown。預設不下載 PDF；明確說「下載 PDF」時，即使有快取也會開啟 SAP 的 PDF 下載流程，瀏覽器需要手動操作時會請你按下載。`sap-software` 只管理 Download Basket，安裝媒體由 SAP Download Manager 下載。
 
 ## License
 
