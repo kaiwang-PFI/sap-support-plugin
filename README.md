@@ -4,7 +4,7 @@
 
 | Skill | 做什麼 |
 |---|---|
-| `sap-note` | 給 Note 或 KBA 號碼即可查詢、摘要或存檔。也可以描述問題，讓 skill 搜尋並閱讀最相關的 3 筆。預設只存 Markdown，明確說要 PDF（例如「下載 PDF」）才會取得 SAP PDF，包括已有 Markdown 快取的情況。 |
+| `sap-note` | 給 Note 或 KBA 號碼即可查詢、摘要或存檔。也可以描述問題，讓 skill 搜尋並閱讀最相關的 3 筆。預設只存 Markdown，明確說要 PDF（例如「下載 PDF」）才會取得 SAP PDF，包括已有 Markdown 快取的情況。Security Notes 會先查 SAP Security Patch Day 公告，再依公告下載對應的 note。 |
 | `sap-software` | 找 support package / kernel / SPAM/SAINT 等 → 列候選讓你確認 → 加進 Download Basket（不直接下載）；也能確認後從 basket 刪除 |
 
 ## Claude Code（Windows／macOS）
@@ -37,6 +37,7 @@
 - 「幫我看 SAP Note 2000000」
 - 「下載 note 3089413 的 PDF」
 - 「SM21 出現 xxx 錯誤，SAP 有沒有相關 note？」
+- 「11 月 Patch Day CVSS 9 以上的 Security Notes」
 - 「幫我把 S/4HANA 2023 FPS02 的 SPAM 加到 download basket」
 
 ## 檔案位置
@@ -44,6 +45,25 @@
 各平台統一使用 `~/SAP_Notes/<號碼>/note.md` 和 `~/SAP_Notes/<號碼>/note.pdf`。Windows 的根目錄為 `%USERPROFILE%\SAP_Notes`。可存取本機的工作階段會驗證檔案已寫入此處。若平台沒有本機檔案權限，請把產出的 `note.md` 或 SAP PDF 另存到同一個編號資料夾。
 
 30 天內的 Markdown 快取可以共用。「重抓」會更新 Markdown。明確說「下載 PDF」時，即使有快取也會開啟 SAP 的 PDF 下載流程。共用版會透過瀏覽器工具處理 SAP 頁面和可直接下載的檔案。若 SAP 開啟列印頁或原生 PDF 檢視器，請在 Chrome 選擇「另存為 PDF」或「下載」，skill 會再核對本機檔案。`sap-software` 只管理 Download Basket，安裝媒體由 SAP Download Manager 下載。
+
+## note.md 格式
+
+每份 `note.md` 是 SAP 頁面的原文複本，加上一段繁中摘要：
+
+1. Front matter：`number`、`title`、`type`（SAP Note／SAP Knowledge Base Article／SAP Security Note）、`version`、`released`、`category`、`component`、`priority`、`url`、`fetched`、`pdf`。Security Note 另加 `cvss`、`cve`、`first_released`、`patch_day`。
+2. `## 繁中摘要`：問題／原因／解法／適用／相關 note；Security Note 另加 CVSS／CVE／修正點。**全檔只有這一段是中文。**
+3. SAP 原本的段落（照 SAP 的標題與順序），英文逐字照抄，不翻譯、不節錄。
+4. 固定結尾段落（有內容才寫）：Validity、Support Packages & Patches、Correction Instructions、Manual Activities、References、Attachments。
+
+跨多篇的彙整（例如每月 Security Patch Day 總表）放在 `~/SAP_Notes/_reports/`，可用中文。
+
+可在本機執行的工作階段，存檔後會跑 `scripts/validate_note.py` 檢查格式（需要 Python 3）：
+
+```
+python3 .agents/skills/sap-note/scripts/validate_note.py ~/SAP_Notes/*/note.md
+```
+
+`plugins/sap-support/skills/sap-note/scripts/validate_note.py` 與 `.agents/skills/sap-note/scripts/validate_note.py` 是同一支腳本的兩份副本，兩份 `SKILL.md` 中的「note.md format」與「Security Notes」段落也是相同文字，修改時要同步。
 
 ## License
 

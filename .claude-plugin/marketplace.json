@@ -9,7 +9,7 @@
     {
       "name": "sap-support",
       "description": "Read, save and search SAP Notes/KBAs, and queue Software Center files in the Download Basket, using your own logged-in Chrome.",
-      "version": "0.1.4",
+      "version": "0.2.0",
       "license": "MIT",
       "source": "./plugins/sap-support",
       "category": "productivity"
