@@ -49,4 +49,8 @@ Navigate to `https://me.sap.com/softwarecenter/basket` and list its rows with `j
 [...document.querySelectorAll('tr, [role=row]')].map(r => r.innerText.replace(/\s+/g, ' ').trim()).filter(Boolean)
 ```
 
-Each row reads `<file name> <component> Available to download … <size> <requested on> Download`. Check every confirmed file is listed. Report: files added (name, size), total size, anything that failed, and a one-line reminder that SAP Download Manager downloads the basket.
+Each row reads `<file name> <component> Available to download … <size> <requested on> Download`. Check every confirmed file is listed.
+
+## Removing from the basket
+
+When the user asks to remove items: list the basket rows, confirm with the user exactly which files go, then tick those rows and click the toolbar's **Delete selected items** (the ✕ next to Download). SAP deletes immediately with no confirmation dialog — the toast reads "Selected items were successfully deleted" — so the user's confirmation in chat is the only safeguard. Re-list the basket to verify. Report: files added (name, size), total size, anything that failed, and a one-line reminder that SAP Download Manager downloads the basket.

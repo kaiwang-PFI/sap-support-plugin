@@ -5,7 +5,7 @@ Claude Code plugin：用你自己已登入 SAP for Me 的 Chrome 查 SAP Note / 
 | Skill | 做什麼 |
 |---|---|
 | `sap-note` | 給 note 號碼 → 讀內容、存 `~/SAP_Notes/<號碼>/note.md`；說「下載」會打開 PDF 分頁，你按一下下載鍵，Claude 再把檔案搬進同一個資料夾；描述問題 → 搜尋 Notes/KBA，讀前 3 筆給結論 |
-| `sap-software` | 找 support package / kernel / SPAM/SAINT 等 → 列候選讓你確認 → 加進 Download Basket（不直接下載） |
+| `sap-software` | 找 support package / kernel / SPAM/SAINT 等 → 列候選讓你確認 → 加進 Download Basket（不直接下載）；也能確認後從 basket 刪除 |
 
 ## 新電腦安裝（Windows / macOS 相同）
 
@@ -32,3 +32,7 @@ Claude Code plugin：用你自己已登入 SAP for Me 的 Chrome 查 SAP Note / 
 ## 檔案位置
 
 `~/SAP_Notes/<號碼>/note.md`、`note.pdf`（Windows：`C:\Users\<你>\SAP_Notes`）。30 天內抓過的 note 直接讀本地，說「重抓」會重新抓。
+
+## License
+
+MIT
