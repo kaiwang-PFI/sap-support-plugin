@@ -17,7 +17,7 @@ Reply to the user in 繁體中文 (台灣用語), keeping SAP terms, transaction
 
 Normalise the number (digits only, leading zeros dropped). Look for `~/SAP_Notes/<number>/note.md`.
 
-- Present, `fetched` in its front matter is within 30 days, and the user did not say 重抓 / refresh → answer from the file and skip to step 5.
+- Present, `fetched` in its front matter is within 30 days, and the user did not say 重抓 / refresh → reuse the Markdown. If the user requested a PDF download / save, open the note using step 2, then go directly to step 5. Otherwise go to step 6 without opening the note.
 - Otherwise continue.
 
 ### 2. Open
@@ -62,7 +62,7 @@ component: <component>
 priority: <priority>
 url: https://me.sap.com/notes/<number>
 fetched: <today YYYY-MM-DD>
-pdf: <note.pdf | not saved>
+pdf: <note.pdf if already present | not saved>
 ---
 
 # <number> - <title>
@@ -88,14 +88,16 @@ pdf: <note.pdf | not saved>
 ...
 ```
 
-**PDF** — save it when the user asked to download / save / 存 / 抓 the note; otherwise offer it in one line. The **PDF Version** button opens the PDF in a new tab (`userapps.support.sap.com/.../notes/print/...`, tab title like `2000000_E_20261130`) inside Chrome's PDF viewer, which the extension cannot operate. So the save takes one click from the user:
+### 5. PDF
+
+Run this step when the user asked to download / save / 存 / 抓 the note, including when the Markdown came from cache. Otherwise offer a PDF in one line and continue to step 6. The **PDF Version** button opens the PDF in a new tab (`userapps.support.sap.com/.../notes/print/...`, tab title like `2000000_E_20261130`) inside Chrome's PDF viewer, which the extension cannot operate. The user completes the download in Chrome.
 
 1. Click **PDF Version** (`find "PDF Version"`) and confirm the new tab appeared with `tabs_context_mcp`.
 2. Tell the user: 「PDF 已在 Chrome 新分頁打開，請按右上角的下載鍵，存好回覆『好了』。」
-3. On their reply, locate the newest `.pdf` in Downloads modified in the last 5 minutes whose name contains the number (e.g. `2000000_E_20261130.pdf`), and move it to `~/SAP_Notes/<number>/note.pdf` (Windows: `Move-Item`; macOS: `mv`). Close the PDF tab.
-4. File not found → set `pdf: not saved` and tell the user in one line. The Markdown is the copy that matters.
+3. On their reply, locate the completed `.pdf` created or updated in Downloads after opening the PDF tab. Match the Note number in the file name (e.g. `2000000_E_20261130.pdf`) or verify the file if multiple downloads are plausible. Move the verified file to `~/SAP_Notes/<number>/note.pdf`, replacing the previous copy if present (Windows: `Move-Item -Force`; macOS: `mv`). Close the PDF tab.
+4. Check whether `note.pdf` exists at the destination. Update only the `pdf` field in `note.md` to `note.pdf` when the file exists or `not saved` when absent. Keep the cached content and its `fetched` date. If the current download could not be moved or verified, tell the user and distinguish any existing PDF from the current download.
 
-### 5. Answer
+### 6. Answer
 
 Give the 繁中 summary, the note's version and release date, and the saved path(s). Quote the original English sentence when the user's decision depends on exact wording (e.g. which SP level fixes it).
 
@@ -124,7 +126,7 @@ Each entry reads `<number> - <title> <DD.MM.YYYY> · <snippet> … <type badge> 
 
 ### 3. Read the top 3
 
-Run **Read** steps 1–4 on the three most relevant results (each gets its own `~/SAP_Notes/<number>/note.md`; PDFs only if the user asked). Judge each against the user's problem: does it match the symptom, the release, the component?
+Run **Read** steps 1–4 on the three most relevant results (each gets its own `~/SAP_Notes/<number>/note.md`). Run **PDF** step 5 for any result the user asked to download. Judge each against the user's problem: does it match the symptom, the release, the component?
 
 ### 4. Answer
 
